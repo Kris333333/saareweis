@@ -181,7 +181,7 @@ var SW_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzTkE8jZAKPdz4fv7yiFJg
       var cta = card && card.querySelector('.box__cta');
       el.classList.remove('is-low', 'is-out');
       if (n <= 0) {
-        el.textContent = 'Otsas sel ringil'; el.classList.add('is-out');
+        el.textContent = (k === 'hakkliha500') ? 'Tulemas' : 'Otsas sel ringil'; el.classList.add('is-out');
         if (card) card.classList.add('box--out');
         if (cta) {
           cta.textContent = 'Teata mulle →';
