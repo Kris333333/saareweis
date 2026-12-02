@@ -135,25 +135,6 @@ var SW_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzTkE8jZAKPdz4fv7yiFJg
   var stockEls = document.querySelectorAll('.box__stock[data-stock]');
   if (!stockEls.length) return;
 
-  // ---- KÄSITSI ÜLEKIRJUTUS (Kris 02.12) --------------------------------
-  // PEIDA: toode kaob lehelt ja tellimisvormist täielikult.
-  // TULEMAS: toode on tellitav, sildil on tekst (laoseisu tabelit ei arvestata).
-  var PEIDA = ['ribeyekombo', 'tbonekombo'];
-  var TULEMAS = { hakkliha500: 'Tulemas' };
-  // ----------------------------------------------------------------------
-  PEIDA.forEach(function (k) {
-    document.querySelectorAll('.box__stock[data-stock="' + k + '"]').forEach(function (el) {
-      var card = el.closest('.box'); if (card) card.hidden = true;
-    });
-    var row = document.querySelector('.qty[data-box="' + k + '"]');
-    if (row) { row.hidden = true; var inp = row.querySelector('input'); if (inp) { inp.value = 0; inp.disabled = true; } }
-  });
-  Object.keys(TULEMAS).forEach(function (k) {
-    document.querySelectorAll('.box__stock[data-stock="' + k + '"]').forEach(function (el) {
-      el.textContent = TULEMAS[k]; el.classList.add('is-next');
-    });
-  });
-
   // ---- SEADISTUS -------------------------------------------------------
  var SHEET_ID = '1Gdtgx8fbUw8wpmIDYZWQrzGdqrlUOxWKu170MlKR4xw'; // "SaareWeis ladu", veerg "jaanud"
   // Kuidas silt käitub, kui laos > 0. Kui laos <= 0 -> "Otsas sel ringil".
@@ -193,7 +174,6 @@ var SW_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzTkE8jZAKPdz4fv7yiFJg
     var isHome = document.body.classList.contains('home');
     stockEls.forEach(function (el) {
       var k = el.getAttribute('data-stock');
-      if (PEIDA.indexOf(k) >= 0 || (k in TULEMAS)) return;
       if (!(k in map)) return;
       var n = map[k];
       var cfg = STOCK[k];
@@ -237,7 +217,7 @@ var SW_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzTkE8jZAKPdz4fv7yiFJg
           var stockEl = grid.querySelector('.box__stock[data-stock="' + key + '"]');
           var previewCard = stockEl && stockEl.closest('.box');
           if (!previewCard) return;
-          var outOfStock = PEIDA.indexOf(key) >= 0 || ((key in map) && map[key] <= 0);
+          var outOfStock = (key in map) && map[key] <= 0;
           if (!outOfStock && shown < 3) { previewCard.hidden = false; shown++; }
           else { previewCard.hidden = true; }
         });
