@@ -258,3 +258,28 @@ var SW_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzTkE8jZAKPdz4fv7yiFJg
     setTimeout(function () { done(true); }, 4500);
   });
 })();
+
+// Tellimise tähtaja taimer: päevad, tunnid, minutid. Pärast tähtaega kiri, vorm jääb avatuks.
+(function () {
+  var el = document.getElementById('countdown');
+  if (!el) return;
+  var end = new Date(el.getAttribute('data-deadline')).getTime();
+  if (isNaN(end)) return;
+  el.hidden = false;
+  var d = el.querySelector('[data-cd="d"]'), h = el.querySelector('[data-cd="h"]'), m = el.querySelector('[data-cd="m"]');
+  function tick() {
+    var left = end - Date.now();
+    if (left <= 0) {
+      el.classList.add('is-closed');
+      el.querySelector('.countdown__label').textContent = 'Tellimine 16.12 tarneks on suletud';
+      el.querySelector('.countdown__note').textContent = 'Järgmise tarne kuupäeva anname peagi teada.';
+      return;
+    }
+    var mins = Math.floor(left / 60000);
+    d.textContent = Math.floor(mins / 1440);
+    h.textContent = Math.floor((mins % 1440) / 60);
+    m.textContent = mins % 60;
+    setTimeout(tick, 15000);
+  }
+  tick();
+})();
