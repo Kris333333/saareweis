@@ -789,3 +789,11 @@ body.home .site-header:not(.is-solid)::after {
 .social-link .social-ico { width: 1.15em; height: 1.15em; margin-right: 9px; }
 .social-row { display: flex; align-items: center; gap: 13px; }
 .social-row .social-ico { width: 24px; height: 24px; }
+
+/* Tellimise tähtaja taimer (tellimisleht) */
+.countdown { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 4px; padding: 16px 20px; margin: 0 0 28px; max-width: 560px; }
+.countdown__label { font-family: var(--serif); font-size: 1.15rem; color: var(--tx-dark); margin-bottom: 8px; }
+.countdown__time { display: flex; gap: 18px; font-family: var(--sans); color: var(--tx-muted); font-size: .9rem; }
+.countdown__time b { font-family: var(--serif); font-weight: 600; font-size: 2rem; color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 3px; }
+.countdown__note { font-size: .8rem; color: var(--tx-muted); margin-top: 6px; }
+.countdown.is-closed .countdown__time { display: none; }
