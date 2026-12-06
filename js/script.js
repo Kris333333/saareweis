@@ -46,7 +46,7 @@ var SW_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzTkE8jZAKPdz4fv7yiFJg
 
   function val(n) { var el = form.elements[n]; return el ? String(el.value).trim() : ''; }
   function num(n) { return parseInt(val(n), 10) || 0; }
-  function boxCount() { return num('hakklihakast') + num('perekast') + num('grillkast') + num('hakkliha500') + num('ribeyekombo') + num('tbonekombo') + num('veiseribi'); }
+  function boxCount() { return num('hakklihakast') + num('perekast') + num('grillkast') + num('hakkliha500') + num('ribeyekombo') + num('tbonekombo') + num('veiseribi') + num('lambaliha'); }
   function kustKuulsidValue() {
     var v = val('kustkuulsid');
     if (v === 'Muu') { return val('kustkuulsidmuu') || 'Muu'; }
@@ -114,6 +114,7 @@ var SW_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzTkE8jZAKPdz4fv7yiFJg
       hakklihakast: num('hakklihakast'), perekast: num('perekast'),
       grillkast: num('grillkast'), hakkliha500: num('hakkliha500'),
       ribeyekombo: num('ribeyekombo'), tbonekombo: num('tbonekombo'), veiseribi: num('veiseribi'),
+      lambaliha: num('lambaliha'),
       kustkuulsid: kustKuulsidValue(),
       markused: val('markused')
     };
@@ -145,7 +146,8 @@ var SW_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzTkE8jZAKPdz4fv7yiFJg
     perekast:     { low: 5 },
     grillkast:    { low: 3 },
     ribeyekombo:  { always: true, unit: 'tk' },
-    tbonekombo:   { always: true, unit: 'tk' }
+    tbonekombo:   { always: true, unit: 'tk' },
+    lambaliha:    { always: true, unit: 'tk' }
   };
   // ----------------------------------------------------------------------
 
@@ -244,7 +246,7 @@ var SW_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzTkE8jZAKPdz4fv7yiFJg
       nimi: '', epost: nf.elements['epost'].value.trim(), tel: '',
       kattesaamine: '', aadress: '',
       hakklihakast: 0, perekast: 0, grillkast: 0, hakkliha500: 0,
-      ribeyekombo: 0, tbonekombo: 0, veiseribi: 0,
+      ribeyekombo: 0, tbonekombo: 0, veiseribi: 0, lambaliha: 0,
       markused: 'OOTELIST - soovib teadet jargmisest ringist'
     };
     var settled = false;
