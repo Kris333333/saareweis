@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VV8FK4G49N"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VV8FK4G49N');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kinkekaart · SaareWeis</title>
+  <meta name="description" content="Osta SaareWeis kinkekaart 50, 100, 150 € vöi ise valitud summas. Kingisaaja valib endale sobiva liharingi ja tooted.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="et_EE">
+  <meta property="og:title" content="Kinkekaart · SaareWeis">
+  <meta property="og:description" content="Osta SaareWeis kinkekaart 50, 100, 150 € vöi ise valitud summas. Kingisaaja valib endale sobiva liharingi ja tooted.">
+  <meta property="og:url" content="https://saareweis.com.ee/kinkekaart">
+  <meta property="og:image" content="https://saareweis.com.ee/images/logo.png">
+  <link rel="canonical" href="https://saareweis.com.ee/kinkekaart">
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css?v=51">
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header__inner">
+      <button class="nav-toggle" id="navToggle" aria-label="Menüü" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="header__nav" aria-label="Peamenüü">
+        <a href="meist.html">Meist</a>
+        <a href="tellimine.html">Lihakastid</a>
+        <a href="retseptid.html">Retseptid</a>
+        <a href="kkk.html">KKK</a>
+        <a href="kontakt.html">Kontakt</a>
+        <a href="kinkekaart.html">Kinkekaart</a>
+      </nav>
+      <a class="header__logo" href="index.html" aria-label="SaareWeis avaleht">
+        <img src="images/logo-mark.png" alt="SaareWeis">
+      </a>
+      <a class="btn btn--accent header__cta" href="tellimine.html#lihakastid">Telli</a>
+    </div>
+  </header>
+
+  <section class="section section--dark legal-hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--accent">Kinkekaart</p>
+      <h1 class="section__title">Kingi head liha.</h1>
+      <p class="section__lead">SaareWeis kinkekaart sobib igale lihasöbrale. Kingisaaja valib endale ise meelepärase liharingi ja tooted.</p>
+    </div>
+  </section>
+
+  <!-- OSTUVORM -->
+  <section class="section" id="osta">
+    <div class="wrap">
+      <div class="giftcard">
+        <div class="giftcard__media">
+          <img class="media-img" loading="lazy" decoding="async" src="images/kinkekas.jpg" alt="SaareWeis kinkekaart">
+        </div>
+        <form class="orderform giftcard__form" id="giftForm" novalidate>
+          <div class="hp" aria-hidden="true"><label>Jäta see väli tühjaks<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <h3 class="orderform__h">Vali summa</h3>
+          <fieldset class="amount-choice">
+            <label class="amountbtn"><input type="radio" name="summavalik" value="50" checked><span>50 €</span></label>
+            <label class="amountbtn"><input type="radio" name="summavalik" value="100"><span>100 €</span></label>
+            <label class="amountbtn"><input type="radio" name="summavalik" value="150"><span>150 €</span></label>
+            <label class="amountbtn"><input type="radio" name="summavalik" value="muu"><span>Vali ise summa</span></label>
+          </fieldset>
+          <div class="field" id="summaMuuField" hidden>
+            <label for="gf-summamuu">Sinu valitud summa (50–250 €)</label>
+            <input id="gf-summamuu" name="summamuu" type="number" min="50" max="250" step="1" inputmode="numeric">
+          </div>
+
+          <h3 class="orderform__h">Sinu andmed</h3>
+          <div class="field">
+            <label for="gf-nimi">Nimi *</label>
+            <input id="gf-nimi" name="nimi" type="text" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="gf-epost">E-post *</label>
+            <input id="gf-epost" name="epost" type="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="gf-tel">Tel nr (valikuline)</label>
+            <input id="gf-tel" name="tel" type="tel" autocomplete="tel">
+          </div>
+
+          <label class="checkline">
+            <input type="checkbox" name="tingimused" required>
+            <span>Olen tutvunud <a href="#tingimused">kinkekaardi tingimustega</a> *</span>
+          </label>
+
+          <p class="cta-reassure">Kaart on ühekordne, jääki ei hüvitata.</p>
+
+          <button type="submit" class="btn btn--accent btn--lg orderform__submit">Osta kinkekaart →</button>
+          <p class="orderform__status" id="gfStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- TINGIMUSED -->
+  <section class="section" id="tingimused">
+    <div class="wrap">
+      <div class="legal">
+        <h2 class="section__title">Kinkekaardi tingimused</h2>
+
+        <h3>1. Müüja.</h3>
+        <p>Kinkekaarte väljastab Saaremaa Aberdeen OÜ (reg-kood 12560098), kaubamärk SaareWeis. Kontakt: <a href="mailto:saareweis@gmail.com">saareweis@gmail.com</a>, <a href="tel:+3725100711">+372 5100711</a>.</p>
+
+        <h3>2. Väärtus.</h3>
+        <p>Kinkekaart on saadaval väärtuses 50 €, 100 € vöi 150 €, vöi ostja valitud summas vahemikus 50–250 €. Hinnad sisaldavad käibemaksu.</p>
+
+        <h3>3. Kehtivus.</h3>
+        <p>Kinkekaart kehtib 6 kuud alates ostukuupäevast. Kehtivuse löppkuupäev on kaardil. Aegunud kaarti ei saa kasutada.</p>
+
+        <h3>4. Mida saab osta.</h3>
+        <p>Kinkekaardiga saab tasuda köigi toodete eest, mis valitud liharingis saadaval on, ja tarne eest. Ühes tellimuses vöib kombineerida mitu toodet.</p>
+
+        <h3>5. Ühekordne kasutus.</h3>
+        <p>Kinkekaarti saab kasutada ühe tellimuse juures. Kui tellimuse summa on kaardi väärtusest väiksem, jääk kaardile alles ei jää ja seda ei hüvitata. Kui tellimus on suurem, tasub kingisaaja vahe pangaülekandega.</p>
+
+        <h3>6. Kasutamine.</h3>
+        <p>Liha müüme liharingidena, uus ring avaneb orienteeruvalt kord kuus. Kingisaaja sisestab kaardi koodi tellimisvormi, valib endale sobiva ringi ja tooted.</p>
+
+        <h3>7. Rahaks vahetamine.</h3>
+        <p>Kinkekaarti ei vahetata rahaks.</p>
+
+        <h3>8. Taganemine.</h3>
+        <p>Kasutamata kinkekaardi saab tagastada 14 päeva jooksul alates ostust.</p>
+
+        <h3>9. Edasiandmine.</h3>
+        <p>Kinkekaarti vöib edasi kinkida. Kasutamiseks piisab koodist.</p>
+
+        <h3>10. Isikuandmed.</h3>
+        <p>Ostja ja kingisaaja andmeid kasutame ainult tellimuse täitmiseks.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <p class="brand"><img class="brandlogo" src="images/logo-mark.png" alt="SaareWeis"> SaareWeis</p>
+        <p class="footer__tag">Mahe rohumaaveis otse Saaremaa karjamaalt.</p>
+      </div>
+      <div class="footer__col">
+        <p class="footer__h">Menüü</p>
+        <a href="meist.html">Meist</a>
+        <a href="tellimine.html">Lihakastid & tellimine</a>
+        <a href="retseptid.html">Retseptid</a>
+        <a href="kkk.html">KKK</a>
+        <a href="kontakt.html">Kontakt</a>
+        <a href="kinkekaart.html">Kinkekaart</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__h">Kontakt</p>
+        <a href="mailto:saareweis@gmail.com">saareweis@gmail.com</a>
+        <a href="tel:+3725100711">+372 5100711</a>
+      </div>
+      <div class="footer__col">
+        <p class="footer__h">Jälgi meid</p>
+        <a href="https://www.instagram.com/saareweis/" target="_blank" rel="noopener" class="social-link"><svg class="social-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg>Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61589958547744" target="_blank" rel="noopener" class="social-link"><svg class="social-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.6 8.3V6.9c0-.8.2-1.1 1.1-1.1h1.4V3.1l-2.3-.01c-2.6 0-3.6 1.6-3.6 3.6v1.6H9v2.9h2.2V21h3.4v-9.8h2.3l.4-2.9h-2.7z"/></svg>Facebook</a>
+      </div>
+    </div>
+    <div class="wrap footer__legal">
+      <p>© 2026 SaareWeis · Saaremaa Aberdeen OÜ (reg. 12560098) · Saaremaa, Eesti · <a href="privaatsus.html">Privaatsus</a></p>
+      <a class="footer__cred" href="https://krattconsultancy.com" target="_blank" rel="noopener" aria-label="Kratt"><img src="images/kratt-logo.png" alt="Kratt" class="footer__cred-logo"></a>
+    </div>
+  </footer>
+
+  <script src="js/script.js?v=37"></script>
+</body>
+</html>
