@@ -655,7 +655,7 @@ body.home .site-header:not(.is-solid)::after {
 /* ===== KINKEKAART ===== */
 .giftcard { display: grid; gap: 32px; margin-top: 10px; }
 .giftcard__media { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.giftcard__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.giftcard__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .giftcard__form { max-width: none; margin-top: 0; }
 @media (min-width: 780px) { .giftcard { grid-template-columns: .9fr 1.1fr; align-items: start; } }
 .amount-choice { display: flex; flex-wrap: wrap; gap: 12px; border: none; padding: 0; margin: 0 0 20px; }
