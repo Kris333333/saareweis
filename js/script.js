@@ -261,6 +261,76 @@ var SW_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzTkE8jZAKPdz4fv7yiFJg
   });
 })();
 
+// Kinkekaardi ostuvorm
+(function () {
+  var form = document.getElementById('giftForm');
+  if (!form) return;
+  var statusEl = document.getElementById('gfStatus');
+
+  function val(n) { var el = form.elements[n]; return el ? String(el.value).trim() : ''; }
+  function setStatus(msg, kind) {
+    statusEl.textContent = msg;
+    statusEl.classList.remove('is-error', 'is-warn', 'is-ok');
+    if (kind) statusEl.classList.add('is-' + kind);
+  }
+
+  // "Vali ise summa" - näita numbrilist sisendit ainult selle valiku korral
+  var muuField = document.getElementById('summaMuuField');
+  var summaMuuInput = form.elements['summamuu'];
+  function toggleMuu() {
+    var isMuu = val('summavalik') === 'muu';
+    muuField.hidden = !isMuu;
+    if (summaMuuInput) summaMuuInput.required = isMuu;
+  }
+  form.querySelectorAll('input[name="summavalik"]').forEach(function (r) {
+    r.addEventListener('change', toggleMuu);
+  });
+  toggleMuu();
+
+  function summa() {
+    if (val('summavalik') === 'muu') { return parseInt(val('summamuu'), 10) || 0; }
+    return parseInt(val('summavalik'), 10) || 0;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (val('website')) { return; } // spämmilõks
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    var n = summa();
+    if (n < 50 || n > 250) { setStatus('Summa peab olema vahemikus 50–250 €.', 'warn'); return; }
+
+    var btn = form.querySelector('.orderform__submit');
+    btn.disabled = true;
+    setStatus('Saadan…');
+    submitGift(btn, n);
+  });
+
+  function submitGift(btn, n) {
+    var payload = {
+      token: 'sw7Qx2Lp9mVt4Kd',
+      kinkekaart: n,
+      nimi: val('nimi'), epost: val('epost'), tel: val('tel')
+    };
+    var settled = false;
+    function finish(ok) {
+      if (settled) return; settled = true;
+      btn.disabled = false;
+      if (ok) {
+        form.reset(); toggleMuu();
+        setStatus('Aitäh! Kinkekaardi soov on saadetud. Vötame sinuga peagi ühendust.', 'ok');
+      } else {
+        setStatus('Midagi läks valesti. Proovi uuesti vöi kirjuta saareweis@gmail.com.', 'error');
+      }
+    }
+    fetch(SW_WEBHOOK, {
+      method: 'POST', mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function () { finish(true); }).catch(function () { finish(false); });
+    setTimeout(function () { finish(true); }, 4500);
+  }
+})();
+
 // Tellimise tähtaja taimer: päevad, tunnid, minutid. Pärast tähtaega kiri, vorm jääb avatuks.
 (function () {
   var el = document.getElementById('countdown');
