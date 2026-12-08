@@ -309,7 +309,8 @@ var SW_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzTkE8jZAKPdz4fv7yiFJg
     var payload = {
       token: 'sw7Qx2Lp9mVt4Kd',
       kinkekaart: n,
-      nimi: val('nimi'), epost: val('epost'), tel: val('tel')
+      nimi: val('nimi'), epost: val('epost'), tel: val('tel'),
+      kinkekaarditekst: val('kinkekaarditekst')
     };
     var settled = false;
     function finish(ok) {
