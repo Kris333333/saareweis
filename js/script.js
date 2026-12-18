@@ -344,8 +344,8 @@ var SW_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzTkE8jZAKPdz4fv7yiFJg
     var left = end - Date.now();
     if (left <= 0) {
       el.classList.add('is-closed');
-      el.querySelector('.countdown__label').textContent = 'Tellimine 16.12 tarneks on suletud';
-      el.querySelector('.countdown__note').textContent = 'Järgmise tarne kuupäeva anname peagi teada.';
+      el.querySelector('.countdown__label').textContent = 'Järgmine tarne jaanuaris';
+      el.querySelector('.countdown__note').textContent = 'Broneerida saad juba täna.';
       return;
     }
     var mins = Math.floor(left / 60000);
